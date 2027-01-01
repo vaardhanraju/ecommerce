@@ -8,6 +8,7 @@ import com.ecommerce.model.Category;
 import com.ecommerce.repository.CategoryRepository;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
 import java.util.Locale;
 
 @Service
@@ -31,11 +32,20 @@ public class CategoryService {
         return categoryMapper.toResponse(savedCategory);
     }
 
-    // Get category by Id
+    // Get category by id
     public CategoryResponse getCategoryById(Long id) {
         Category dbCategory = categoryRepository.findById(id)
                 .orElseThrow(() -> new CategoryNotFoundException("No category exist with ID: " + id));
 
         return categoryMapper.toResponse(dbCategory);
+    }
+
+    // Get all categories
+    public List<CategoryResponse> getAllCategories() {
+        List<Category> categories = categoryRepository.findAll();
+
+        return categories.stream()
+                .map(categoryMapper::toResponse)
+                .toList();
     }
 }
