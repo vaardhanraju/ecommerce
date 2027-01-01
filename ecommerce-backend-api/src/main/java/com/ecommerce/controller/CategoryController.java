@@ -23,4 +23,10 @@ public class CategoryController {
         CategoryResponse response = categoryService.createCategory(request);
         return ResponseEntity.ok().body(response);
     }
+
+    @GetMapping("{categoryId}")
+    public ResponseEntity<CategoryResponse> getCategoryById(@PathVariable Long categoryId) {
+        CategoryResponse response = categoryService.getCategoryById(categoryId);
+        return ResponseEntity.ok().body(response);
+    }
 }

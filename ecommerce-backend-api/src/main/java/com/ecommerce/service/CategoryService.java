@@ -30,4 +30,12 @@ public class CategoryService {
         Category savedCategory = categoryRepository.save(category);
         return categoryMapper.toResponse(savedCategory);
     }
+
+    // Get category by Id
+    public CategoryResponse getCategoryById(Long id) {
+        Category dbCategory = categoryRepository.findById(id)
+                .orElseThrow(() -> new CategoryNotFoundException("No category exist with ID: " + id));
+
+        return categoryMapper.toResponse(dbCategory);
+    }
 }
