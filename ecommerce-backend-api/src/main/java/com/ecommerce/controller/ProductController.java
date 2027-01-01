@@ -29,4 +29,16 @@ public class ProductController {
         ProductResponse response = productService.updateProductRequest(request, productId);
         return ResponseEntity.ok().body(response);
     }
+
+    @GetMapping("{productId}")
+    public ResponseEntity<ProductResponse> getProductById(@PathVariable Long productId) {
+        ProductResponse response = productService.getProductById(productId);
+        return ResponseEntity.ok().body(response);
+    }
+
+    @DeleteMapping("{productId}")
+    public ResponseEntity<Void> deleteProductById(@PathVariable Long productId) {
+        productService.deleteProductById(productId);
+        return ResponseEntity.noContent().build();
+    }
 }

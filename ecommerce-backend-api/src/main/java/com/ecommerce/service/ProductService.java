@@ -23,6 +23,7 @@ public class ProductService {
         this.productMapper = productMapper;
     }
 
+    // Create product
     public ProductResponse createProductRequest(CreateProduct request) {
         Product product = new Product();
         product.setName(request.getName());
@@ -36,6 +37,7 @@ public class ProductService {
         return productMapper.toResponse(savedProduct);
     }
 
+    // Update product
     public ProductResponse updateProductRequest(UpdateProduct request, Long id) {
         Product dbProduct = productRepository.findById(id)
                 .orElseThrow(() -> new ProductNotFoundException("No product exist with ID: " + id));
@@ -63,5 +65,20 @@ public class ProductService {
         Product updatedProduct = productRepository.save(dbProduct);
 
         return productMapper.toResponse(updatedProduct);
+    }
+
+    // Get product by id
+    public ProductResponse getProductById(Long id) {
+        Product response = productRepository.findById(id)
+                .orElseThrow(() -> new ProductNotFoundException("No product exist with ID: " + id));
+
+        return productMapper.toResponse(response);
+    }
+
+    // Delete product by id
+    public void deleteProductById(Long id) {
+        Product response = productRepository.findById(id)
+                .orElseThrow(() -> new ProductNotFoundException("No product exist with ID: " + id));
+        productRepository.delete(response);
     }
 }
