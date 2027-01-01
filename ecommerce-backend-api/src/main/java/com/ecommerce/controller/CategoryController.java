@@ -1,0 +1,26 @@
+package com.ecommerce.controller;
+
+
+import com.ecommerce.dto.CategoryResponse;
+import com.ecommerce.dto.CreateCategory;
+import com.ecommerce.service.CategoryService;
+import jakarta.validation.Valid;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+@RestController
+@RequestMapping("/api/categories")
+public class CategoryController {
+
+    private final CategoryService categoryService;
+
+    public CategoryController(CategoryService categoryService) {
+        this.categoryService = categoryService;
+    }
+
+    @PostMapping
+    public ResponseEntity<CategoryResponse> createCategory(@Valid @RequestBody CreateCategory request) {
+        CategoryResponse response = categoryService.createCategory(request);
+        return ResponseEntity.ok().body(response);
+    }
+}
