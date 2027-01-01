@@ -21,7 +21,7 @@ public class CategoryController {
     }
 
     @PostMapping
-    public ResponseEntity<CategoryResponse> createCategory(@Valid @RequestBody CreateCategory request) {
+    public ResponseEntity<CategoryResponse> createCategoryRequest(@Valid @RequestBody CreateCategory request) {
         CategoryResponse response = categoryService.createCategory(request);
         return ResponseEntity.ok().body(response);
     }
