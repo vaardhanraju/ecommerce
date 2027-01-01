@@ -2,6 +2,8 @@ package com.ecommerce.service;
 
 import com.ecommerce.dto.CreateProduct;
 import com.ecommerce.dto.ProductResponse;
+import com.ecommerce.dto.UpdateProduct;
+import com.ecommerce.exception.ProductNotFoundException;
 import com.ecommerce.mapper.ProductMapper;
 import com.ecommerce.model.Product;
 import com.ecommerce.repository.ProductRepository;
@@ -21,7 +23,7 @@ public class ProductService {
         this.productMapper = productMapper;
     }
 
-    public ProductResponse createProduct(CreateProduct request) {
+    public ProductResponse createProductRequest(CreateProduct request) {
         Product product = new Product();
         product.setName(request.getName());
         product.setDescription(request.getDescription());
@@ -32,5 +34,34 @@ public class ProductService {
         Product savedProduct = productRepository.save(product);
 
         return productMapper.toResponse(savedProduct);
+    }
+
+    public ProductResponse updateProductRequest(UpdateProduct request, Long id) {
+        Product dbProduct = productRepository.findById(id)
+                .orElseThrow(() -> new ProductNotFoundException("No product exist with ID: " + id));
+
+        if (request.getName() != null) {
+            dbProduct.setName(request.getName());
+        }
+
+        if (request.getDescription() != null) {
+            dbProduct.setDescription(request.getDescription());
+        }
+
+        if (request.getPrice() != null) {
+            dbProduct.setPrice(request.getPrice());
+        }
+
+        if (request.getStockQuantity() != null) {
+            dbProduct.setStockQuantity(request.getStockQuantity());
+        }
+
+        if (request.getActive() != null) {
+            dbProduct.setActive(request.getActive());
+        }
+
+        Product updatedProduct = productRepository.save(dbProduct);
+
+        return productMapper.toResponse(updatedProduct);
     }
 }

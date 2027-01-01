@@ -2,6 +2,7 @@ package com.ecommerce.controller;
 
 import com.ecommerce.dto.CreateProduct;
 import com.ecommerce.dto.ProductResponse;
+import com.ecommerce.dto.UpdateProduct;
 import com.ecommerce.service.ProductService;
 import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
@@ -18,8 +19,14 @@ public class ProductController {
     }
 
     @PostMapping
-    public ResponseEntity<ProductResponse> createProduct(@Valid @RequestBody CreateProduct request) {
-        ProductResponse response = productService.createProduct(request);
+    public ResponseEntity<ProductResponse> createProductRequest(@Valid @RequestBody CreateProduct request) {
+        ProductResponse response = productService.createProductRequest(request);
+        return ResponseEntity.ok().body(response);
+    }
+
+    @PatchMapping("{productId}")
+    public ResponseEntity<ProductResponse> updateProductRequest(@Valid @RequestBody UpdateProduct request, @PathVariable Long productId) {
+        ProductResponse response = productService.updateProductRequest(request, productId);
         return ResponseEntity.ok().body(response);
     }
 }
