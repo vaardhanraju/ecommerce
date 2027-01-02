@@ -3,9 +3,12 @@ package com.ecommerce.service;
 import com.ecommerce.dto.CreateProduct;
 import com.ecommerce.dto.ProductResponse;
 import com.ecommerce.dto.UpdateProduct;
+import com.ecommerce.exception.CategoryNotFoundException;
 import com.ecommerce.exception.ProductNotFoundException;
 import com.ecommerce.mapper.ProductMapper;
+import com.ecommerce.model.Category;
 import com.ecommerce.model.Product;
+import com.ecommerce.repository.CategoryRepository;
 import com.ecommerce.repository.ProductRepository;
 import com.ecommerce.util.SkuGenerator;
 import org.springframework.stereotype.Service;
@@ -16,11 +19,13 @@ public class ProductService {
     private final ProductRepository productRepository;
     private final SkuGenerator skuGenerator;
     private final ProductMapper productMapper;
+    private final CategoryRepository categoryRepository;
 
-    public ProductService(ProductRepository productRepository, SkuGenerator skuGenerator, ProductMapper productMapper) {
+    public ProductService(ProductRepository productRepository, SkuGenerator skuGenerator, ProductMapper productMapper, CategoryRepository categoryRepository) {
         this.productRepository = productRepository;
         this.skuGenerator = skuGenerator;
         this.productMapper = productMapper;
+        this.categoryRepository = categoryRepository;
     }
 
     // Create product
@@ -31,6 +36,11 @@ public class ProductService {
         product.setPrice(request.getPrice());
         product.setSkuValue(skuGenerator.generateSku());
         product.setStockQuantity(request.getStockQuantity());
+
+        Category dbCategory = categoryRepository.findById(request.getCategoryId())
+                .orElseThrow(() -> new CategoryNotFoundException("No category exist with ID: " + request.getCategoryId()));
+
+        product.setCategory(dbCategory);
 
         Product savedProduct = productRepository.save(product);
 
@@ -61,6 +71,9 @@ public class ProductService {
         if (request.getActive() != null) {
             dbProduct.setActive(request.getActive());
         }
+
+        Category dbCategory = categoryRepository.findById(request.getCategoryId())
+                .orElseThrow(() -> new CategoryNotFoundException("No category exist with ID: " + request.getCategoryId()));
 
         Product updatedProduct = productRepository.save(dbProduct);
 

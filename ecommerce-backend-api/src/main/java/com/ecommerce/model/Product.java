@@ -37,6 +37,10 @@ public class Product {
     @Max(10000)
     private Integer stockQuantity;
 
+    @ManyToOne
+    @NotNull(message = "Category is required to create a product")
+    private Category category;
+
     public String getSkuValue() {
         return skuValue;
     }
@@ -91,5 +95,13 @@ public class Product {
 
     public void setStockQuantity(Integer stockQuantity) {
         this.stockQuantity = stockQuantity;
+    }
+
+    public Category getCategory() {
+        return category;
+    }
+
+    public void setCategory(Category category) {
+        this.category = category;
     }
 }

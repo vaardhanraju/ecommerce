@@ -23,4 +23,8 @@ public class CreateProduct {
     @NotNull
     @PositiveOrZero
     private Integer stockQuantity;
+
+    @NotNull(message = "Category is required to create a product")
+    @Positive
+    private Long categoryId;
 }

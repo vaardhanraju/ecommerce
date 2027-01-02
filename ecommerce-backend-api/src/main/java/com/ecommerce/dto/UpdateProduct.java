@@ -21,4 +21,7 @@ public class UpdateProduct {
     private Integer stockQuantity;
 
     private Boolean active;
+
+    @Positive
+    private Long categoryId;
 }
